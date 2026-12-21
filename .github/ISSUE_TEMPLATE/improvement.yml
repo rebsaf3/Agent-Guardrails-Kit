@@ -1,0 +1,25 @@
+name: Improvement request
+description: Propose a focused improvement to the reference kit.
+title: "[Improvement]: "
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem and audience
+      description: What scenario is difficult today, and who is affected?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+      description: Describe the change using synthetic examples only.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance and compatibility
+      description: How can it be reviewed or tested? Which contracts or consumers change?
+    validations:
+      required: true

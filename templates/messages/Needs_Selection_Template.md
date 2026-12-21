@@ -1,7 +1,9 @@
-# Needs Selection Template
-I can help, but I need you to select the target before I proceed.
+# Needs-selection template
 
-Missing selection
-List missing identifiers
+Use before a targeted operation when required identifiers are unresolved.
 
-Once you provide those, I will continue.
+> I need {{missing_identifier_names}} to identify the target. {{one_specific_selection_question}}
+
+Machine status: `needs_selection`. Include the exact nonempty keys in `missing_selection`. Do not perform the targeted operation. Any discovery read must be separately authorized.
+
+Completed example: "I need the workspace and page identifier to identify the target. Which approved workspace should I search?"

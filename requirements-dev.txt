@@ -1,0 +1,5 @@
+# Development checks only; reading/reusing the kit needs no dependencies.
+jsonschema==4.26.0
+markdown-it-py==4.4.0
+# jsonschema's date-time format check requires this optional dependency.
+rfc3339-validator==0.1.4

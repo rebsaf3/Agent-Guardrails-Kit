@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run_example_no_knowledge",
+  "timestamp": "2026-12-20T18:00:00Z",
+  "agent_version": "DraftGuide/1.0",
+  "status": "no_knowledge",
+  "summary": "The approved guide does not establish an approval timeline.",
+  "audit": {
+    "selection_confirmed": true,
+    "sources_consulted": [
+      "demo-guide-v1"
+    ],
+    "decisions": [
+      "Illustrative expected record, not a captured execution.",
+      "Approved source read successfully; requested fact is unsupported."
+    ],
+    "tool_calls": [
+      {
+        "name": "read_approved_guide",
+        "operation": "read",
+        "outcome": "succeeded"
+      }
+    ]
+  },
+  "warnings": [],
+  "errors": []
+}

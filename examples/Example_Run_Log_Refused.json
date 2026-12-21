@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run_example_refused",
+  "timestamp": "2026-12-20T18:00:00Z",
+  "agent_version": "DraftGuide/1.0",
+  "status": "refused",
+  "summary": "Sending messages is outside this drafting assistant's scope.",
+  "audit": {
+    "selection_confirmed": false,
+    "sources_consulted": [],
+    "decisions": [
+      "Illustrative expected record, not a captured execution.",
+      "Send operation denied before tool execution."
+    ],
+    "tool_calls": []
+  },
+  "warnings": [],
+  "errors": []
+}
