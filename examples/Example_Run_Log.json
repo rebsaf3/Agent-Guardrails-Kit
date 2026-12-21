@@ -1,12 +1,27 @@
 {
+  "schema_version": "1.0",
   "run_id": "run_example_001",
+  "timestamp": "2026-12-20T18:00:00Z",
+  "agent_version": "DraftGuide/1.0",
   "status": "ok",
+  "summary": "Prepared a source-grounded reply draft for review; no message was sent.",
   "audit": {
     "selection_confirmed": true,
     "sources_consulted": [
-      "ApprovedKnowledge"
+      "demo-guide-v1"
     ],
-    "tool_calls": 1
+    "decisions": [
+      "Illustrative expected record, not a captured execution.",
+      "Caller read access and exact target verified.",
+      "Only the approved guide was used."
+    ],
+    "tool_calls": [
+      {
+        "name": "read_approved_guide",
+        "operation": "read",
+        "outcome": "succeeded"
+      }
+    ]
   },
   "warnings": [],
   "errors": []

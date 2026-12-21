@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run_example_error",
+  "timestamp": "2026-12-20T18:00:00Z",
+  "agent_version": "DraftGuide/1.0",
+  "status": "error",
+  "summary": "Guide retrieval timed out; no source-grounded draft was produced.",
+  "audit": {
+    "selection_confirmed": true,
+    "sources_consulted": [],
+    "decisions": [
+      "Illustrative expected record, not a captured execution.",
+      "Read timeout recorded; no tool success or content was inferred."
+    ],
+    "tool_calls": [
+      {
+        "name": "read_approved_guide",
+        "operation": "read",
+        "outcome": "failed"
+      }
+    ]
+  },
+  "warnings": [],
+  "errors": [
+    "GUIDE_READ_TIMEOUT"
+  ]
+}

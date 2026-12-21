@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run_example_needs_selection",
+  "timestamp": "2026-12-20T18:00:00Z",
+  "agent_version": "DraftGuide/1.0",
+  "status": "needs_selection",
+  "summary": "Workspace and page are required before a targeted guide read.",
+  "audit": {
+    "selection_confirmed": false,
+    "sources_consulted": [],
+    "decisions": [
+      "Illustrative expected record, not a captured execution.",
+      "Required target identifiers are absent; no tool was called."
+    ],
+    "tool_calls": []
+  },
+  "warnings": [],
+  "errors": [],
+  "missing_selection": [
+    "workspace_id",
+    "page_id"
+  ]
+}

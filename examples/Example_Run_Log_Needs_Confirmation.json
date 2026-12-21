@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "run_id": "run_example_needs_confirmation",
+  "timestamp": "2026-12-20T18:00:00Z",
+  "agent_version": "SandboxRecordExample/1.0",
+  "status": "needs_confirmation",
+  "summary": "Separate write-workflow example: creating sandbox record DEMO-42 awaits required consent.",
+  "audit": {
+    "selection_confirmed": true,
+    "sources_consulted": [],
+    "decisions": [
+      "Illustrative expected record, not a captured execution.",
+      "Hypothetical write workflow; not a DraftGuide capability.",
+      "Exact sandbox proposal resolved; required trusted consent absent."
+    ],
+    "tool_calls": []
+  },
+  "warnings": [],
+  "errors": []
+}

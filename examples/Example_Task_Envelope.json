@@ -1,12 +1,13 @@
 {
+  "schema_version": "1.0",
   "run_id": "run_example_001",
-  "intent": "fetch_approved_content",
+  "intent": "draft_guide_reply",
   "selection": {
-    "site": "Employee_Resources",
-    "page_path": "/policies/pto"
+    "workspace_id": "sandbox-guides",
+    "page_id": "getting-started"
   },
   "request": {
-    "question": "Where do I find the PTO policy"
+    "question": "How do I get started in the sandbox?"
   },
   "constraints": {
     "approved_sources_only": true,

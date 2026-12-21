@@ -1,41 +1,67 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "TaskEnvelope",
+  "description": "Version 1.0 intake contract. Domain validation and trusted authorization are additional application responsibilities.",
   "type": "object",
+  "additionalProperties": false,
   "required": [
+    "schema_version",
     "run_id",
     "intent",
     "request",
     "constraints"
   ],
   "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
     "run_id": {
-      "type": "string"
+      "$ref": "#/$defs/nonblank"
     },
     "intent": {
-      "type": "string"
+      "$ref": "#/$defs/nonblank"
     },
     "selection": {
-      "type": "object"
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/nonblank"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/nonblank"
+      }
     },
     "request": {
-      "type": "object"
+      "type": "object",
+      "minProperties": 1,
+      "description": "Domain fields must also be validated by the completed tool/worker contract.",
+      "additionalProperties": true
     },
     "constraints": {
       "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "approved_sources_only",
+        "no_invention",
+        "require_disambiguation"
+      ],
       "properties": {
         "approved_sources_only": {
-          "type": "boolean"
+          "const": true
         },
         "no_invention": {
-          "type": "boolean"
+          "const": true
         },
         "require_disambiguation": {
-          "type": "boolean"
+          "const": true
         }
-      },
-      "additionalProperties": true
+      }
     }
   },
-  "additionalProperties": true
+  "$defs": {
+    "nonblank": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    }
+  }
 }

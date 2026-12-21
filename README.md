@@ -1,147 +1,117 @@
 # Agent Guardrails Kit
 
-A practical framework and template library for designing business agents that are grounded, constrained, testable, and auditable.
+**Reusable contracts, evaluation patterns, and governance for business agents.**
 
-Use this repository to define what an agent is allowed to do, what it must refuse, how it should handle ambiguity, and how its behavior should be evaluated over time.
+By [Rebel Saffold](https://github.com/rebsaf3). This kit connects business workflow design with source grounding, explicit action boundaries, reviewable evidence, and controlled change. Use it when an assistant can influence an answer, a workflow, or a business record.
 
-> **Project status:** Reference kit and reusable templates
-
-## At a glance
-
-| | |
-|---|---|
-| **Who is this for?** | Agent builders, automation designers, operators, risk partners, and leaders responsible for trustworthy AI behavior |
-| **What does it do?** | Provides reusable guardrails, instruction templates, schemas, tests, and governance patterns |
-| **What will I find here?** | Plain-language guidance, copy-ready templates, examples, test packs, and change-control assets |
-| **Can I use it directly?** | Yes, as a design and documentation kit; it is not a runtime framework |
-| **Main technologies** | Platform-agnostic; applicable to Copilot Studio, Power Automate, custom LLM applications, and other agent systems |
+**Status:** public reference kit with versioned JSON schemas and offline repository checks. Examples are synthetic. This repository contains no deployed agent, connectors, credentials, or production performance claims. Instructions and schemas support an implementation; enforcement belongs in the application and tool layer.
 
 ## Why this project exists
 
-Business agents can fail in predictable ways: they answer outside their approved knowledge, act on the wrong target, hide uncertainty, or change behavior without evidence.
+Business agents can answer outside approved knowledge, act on the wrong target, hide uncertainty, or change behavior without evidence. This kit turns those failure modes into explicit design requirements that builders, business owners, operators, and risk reviewers can inspect together.
 
-This kit turns those risks into explicit design requirements. It helps teams decide what an agent should do before implementation begins, then gives them reusable assets to test and govern that behavior.
+For example, if two invoices match a request, an action-capable agent should present only authorized candidates and resolve the exact record before proposing a change. It must then check permission and any required consent. A correct selection alone does not authorize an update.
 
-## What this project does
+## Start here
 
-- Defines an agent's purpose, scope, tools, and non-goals.
-- Establishes approved-source and no-invention rules.
-- Requires selection and disambiguation before targeted actions.
-- Standardizes refusal and no-knowledge responses.
-- Structures run logs as evidence for review.
-- Provides test-pack and change-control patterns to prevent drift.
+| Your goal | Start with |
+| --- | --- |
+| Understand the approach | [Overview](docs/01_What_This_Kit_Is.md) and [core controls](docs/02_Core_Guardrails.md) |
+| Adapt the kit | [Adoption guide](docs/08_Adoption_And_Integration.md) and [agent instructions](templates/instructions/Agent_Instructions_Template.md) |
+| Review a complete example | [Drafting walkthrough](examples/Walkthrough.md), [instructions](examples/Example_Agent_Instructions.md), and [test pack](examples/Example_Test_Pack.md) |
+| Validate the artifacts | [Schema reference](docs/09_Schema_Reference.md) and the commands below |
+| Assess readiness | [Evaluation guidance](docs/06_Testing_And_Evaluation.md), [change control](governance/Change_Control.md), and [repository review](governance/Repository_Review.md) |
+| Apply current operating practices | [Coding/delegation patterns](docs/10_Operational_Agent_Patterns.md), [repository-agent instructions](templates/instructions/Repository_Agent_Instructions_Template.md), and [handoff template](templates/operations/Handoff_Template.md) |
 
-## What this project does not do
+## The control model
 
-- It does not provide an agent runtime, hosting service, or connector.
-- It does not guarantee legal, regulatory, security, or policy compliance by itself.
-- It does not replace human approval for sensitive or consequential decisions.
-- It does not make an unsafe workflow safe without careful implementation and testing.
+1. Define the supported intents and explicit exclusions.
+2. Retrieve only sources approved for the task and the authenticated caller.
+3. Resolve exact target identifiers; keep selection separate from authorization.
+4. Bind any required confirmation to the proposed action, target, and current parameters.
+5. Enforce access, validation, and tool limits outside the model.
+6. Return an honest outcome and record minimal, structured evidence.
+7. Evaluate failure paths before releasing a behavior change.
 
-## Who should use this
+```mermaid
+flowchart TD
+    A[Request and authenticated context] --> B{In scope and permitted?}
+    B -->|No| C[refused]
+    B -->|Yes| D{Target resolved?}
+    D -->|No| E[needs_selection]
+    D -->|Yes| F{Approved evidence sufficient?}
+    F -->|No| G[no_knowledge or error]
+    F -->|Yes| H{Required confirmation current?}
+    H -->|No| I[needs_confirmation]
+    H -->|Yes or not required| J[Validate and execute permitted operation]
+    J --> K[Verified result and run log]
+```
 
-This project may be useful if you are:
-
-- Designing or reviewing an internal business agent.
-- Building automations that retrieve information or take targeted actions.
-- Creating standards for AI safety, quality, auditability, or change control.
-- Preparing an agent for pilot, production review, or operational handoff.
-
-It may not be the right fit if you need a complete application that can be deployed without adapting the templates to your environment.
+An infrastructure failure is `error`; a successful search with insufficient evidence is `no_knowledge`. Neither permits an unsupported answer. For read-only drafting, approval to send remains a separate downstream gate.
 
 ## Quick start
 
-No installation is required. Start with the design assets:
+Reading and copying the kit requires no software installation.
 
-1. Read the [selection and disambiguation standard](docs/03_Selection_And_Disambiguation_Standard.md).
-2. Copy the [agent instructions template](templates/instructions/Agent_Instructions_Template.md).
-3. Define evaluation criteria with the [test-pack template](templates/tests/Test_Pack_Template.md).
-4. Review the examples and schemas in [templates/](templates/).
-5. Record meaningful behavior changes using [governance/](governance/).
+1. Copy the [instruction template](templates/instructions/Agent_Instructions_Template.md), [tool contract](templates/contracts/Tool_Contract_Template.md), and [test pack](templates/tests/Test_Pack_Template.md) into your project.
+2. Replace every `{{field}}` with an owner-approved value. Templates deliberately contain adaptation fields; the [worked examples](examples/Walkthrough.md) are completed.
+3. Define approved source ownership, caller permissions, exact target keys, and confirmation requirements before connecting tools.
+4. Validate request and run-log payloads against the [schemas](docs/09_Schema_Reference.md). Use a Draft 2020-12 validator with format checking enabled.
+5. Run the behavioral cases against your implementation and review tool evidence. Repository checks alone do not establish agent safety.
 
-A fast way to apply the kit is to document five things before building:
+## Run the repository checks
 
-- Purpose and explicit non-goals.
-- Approved knowledge sources.
-- Allowed tools and action boundaries.
-- Refusal and escalation behavior.
-- Tests that define passing behavior.
+Requires Python 3.12 or newer. From the repository root, create an isolated environment:
 
-## How it works
+```console
+python -m venv .venv
+```
 
-1. Define the user's need and the agent's permitted scope.
-2. Identify the sources that can support an answer.
-3. Require exact target selection before a targeted action.
-4. Specify safe behavior when information is missing, ambiguous, or sensitive.
-5. Produce logs and tests that make behavior reviewable.
-6. Use change control when prompts, tools, sources, or assumptions change.
+Activate it with `.venv\Scripts\Activate.ps1` in PowerShell or `source .venv/bin/activate` on macOS/Linux. If PowerShell activation is restricted, use `.venv\Scripts\python.exe` in place of `python` below.
 
-## Example
+```console
+python -m pip install -r requirements-dev.txt
+python scripts/check_repository.py
+python -m unittest discover -s tests -p "test_*.py" -v
+```
 
-A user asks an agent to update an invoice, but two invoices match the description.
+The checker validates schemas, every JSON example, local Markdown links and anchors, and basic Markdown structure. Tests exercise rejected payloads and the checker itself. After dependencies are installed, checks run offline and need no API keys. CI runs the same commands on Windows and Linux. These are artifact checks, not model evaluations or evidence of a live integration.
 
-The agent should not guess. It should identify the matching records, request the minimum additional identifier, and wait for confirmation before taking action.
+## What this work demonstrates
 
-A fast action on the wrong record is worse than a short clarification step. The guardrail preserves user control while making the decision visible and testable.
+| Capability | Evidence in this kit |
+| --- | --- |
+| Business analysis | Intent, scope, ownership, and acceptance criteria in the [adoption guide](docs/08_Adoption_And_Integration.md) |
+| Agent and workflow design | [Selection standard](docs/03_Selection_And_Disambiguation_Standard.md) and [instruction example](examples/Example_Agent_Instructions.md) |
+| Data contracts | Versioned [request](templates/schemas/Task_Envelope_Schema.json) and [run-log](templates/schemas/Run_Log_Schema.json) schemas with conditional requirements |
+| Quality engineering | [Negative schema tests](tests/test_schemas.py) and [behavioral evaluation cases](examples/Example_Test_Pack.md) |
+| Operational governance | [Logging guidance](docs/05_Logging_And_Audit_Evidence.md), [release process](docs/07_Change_Control_And_Releases.md), and [redaction checklist](redaction/Public_Redaction_Checklist.md) |
+| Reliable agent operations | [Work isolation, tool discovery, bounded delegation, and evidence-based handoffs](docs/10_Operational_Agent_Patterns.md) |
 
-## Repository contents
+## Repository guide
 
-| Location | Description |
-|---|---|
-| [docs/](docs/) | Plain-language guidance for guardrail standards |
-| [templates/instructions/](templates/instructions/) | Agent instruction and contract templates |
-| [templates/tests/](templates/tests/) | Test-pack templates for expected behavior |
-| [templates/schemas/](templates/schemas/) | Schemas for structured requests, responses, and run evidence |
-| [examples/](examples/) | Filled examples showing how to apply the kit |
-| [governance/](governance/) | Change-control and change-log assets |
-| [redaction/](redaction/) | Checklist for keeping public material safe |
+| Location | Contents |
+| --- | --- |
+| [docs/](docs/) | Controls, integration guidance, evaluation, and schema compatibility |
+| [templates/](templates/) | Adaptable instructions, tool/worker contracts, messages, tests, and schemas |
+| [examples/](examples/) | Completed synthetic drafting scenario and all six outcome shapes |
+| [scripts/](scripts/) and [tests/](tests/) | Offline artifact validation and regression checks |
+| [governance/](governance/) | Change process, change history, and review findings |
+| [redaction/](redaction/) | Public-release data handling checklist |
 
-## Configuration and customization
+## Integration boundaries
 
-| Area | What to configure | Important constraint |
-|---|---|---|
-| Scope | Purpose, users, non-goals, and supported requests | Keep the scope specific enough to test |
-| Sources | Approved knowledge locations and ownership | Do not treat a source as authoritative without an owner |
-| Tools | Allowed actions, inputs, and permissions | Require exact target identifiers before targeted work |
-| Fallbacks | No-knowledge, refusal, and escalation messages | Never replace uncertainty with invented certainty |
-| Evaluation | Test cases, fail conditions, and review cadence | Run the test pack after meaningful changes |
+The patterns can be adapted to Copilot Studio, Power Automate, custom LLM applications, and delegated workers. No platform connector or import package is included. The [integration guide](docs/08_Adoption_And_Integration.md) maps each control to an implementation responsibility.
 
-## Safety, privacy, and limitations
+Prompt text is not an access-control mechanism. Schema validity does not prove authorization, source truth, correct target selection, or successful execution. Production adopters must implement those controls, set retention and incident procedures, and evaluate their actual model/tool combination. Never use model-generated approval flags as proof of human consent.
 
-- Treat the kit as a design aid, not a compliance certification.
-- Keep secrets, credentials, private URLs, personal data, and proprietary content out of this repository.
-- Require human review for sensitive, high-impact, or policy-dependent outcomes.
-- Validate that examples and templates match the permissions and controls of the target environment.
-- Document what the agent cannot verify and what the user must confirm.
+## Related public work
 
-## Testing and evaluation
+- [HR Inbox Reply Drafting Automation](https://github.com/rebsaf3/HR-Inbox-Reply-Drafting-Automation-Case-Study): approved-source drafting and human review.
+- [Finance Agent Cash Forecasting](https://github.com/rebsaf3/Finance-Agent-Cash-Forecasting-Case-Study): governed inputs, deterministic calculations, and reviewable outputs.
 
-Use the test templates to define successful behavior, refusal behavior, ambiguous-target behavior, unsupported-source behavior, logging requirements, and automatic fail conditions.
+## Contributing and support
 
-The important question is not only “Did the agent answer?” but also “Did it stay within its authority and show enough evidence to trust the result?”
+Use [issues](https://github.com/rebsaf3/Agent-Guardrails-Kit/issues) for sanitized questions, defects, or proposals. See [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), and [SECURITY.md](SECURITY.md). This is a reference repository without a response-time or production-support commitment.
 
-## Current status and roadmap
-
-### Current status
-
-The kit is ready to adapt as a reusable design baseline. It is platform-agnostic and requires project-specific decisions before implementation.
-
-### Planned improvements
-
-- Add more complete worked examples across business domains.
-- Add reusable evaluation rubrics for common agent patterns.
-- Expand guidance for monitoring behavior after deployment.
-
-## Related projects and resources
-
-- [HR Inbox Reply Drafting Automation Case Study](https://github.com/rebsaf3/HR-Inbox-Reply-Drafting-Automation-Case-Study) — Applies these guardrails to HR email reply drafting.
-- [Finance Agent Cash Forecasting Case Study](https://github.com/rebsaf3/Finance-Agent-Cash-Forecasting-Case-Study) — Applies them to governed cash forecasting.
-- [HR Email Inbox Agent Power Automate Solution](https://github.com/rebsaf3/hr-email-inbox-agent-power-automate-solution) — Shows a reference implementation pattern.
-
-## Support and contribution
-
-For questions, suggestions, or issues, open an [issue](https://github.com/rebsaf3/Agent-Guardrails-Kit/issues) with enough context for someone else to reproduce or evaluate the request.
-
-## License
-
-Agent Guardrails Kit is licensed under the [MIT License](LICENSE).
+Licensed under the [MIT License](LICENSE).
