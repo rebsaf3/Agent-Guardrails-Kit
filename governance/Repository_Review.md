@@ -35,6 +35,8 @@ Local verification uses Windows and Python 3.12.10. The checked-in CI matrix def
 
 Local results for this refresh: the checker passed 2 schemas, 7 JSON examples, and 39 Markdown documents; all 23 unit tests passed; all five GitHub YAML files parsed successfully and the workflow's event/permission/matrix settings were checked. `git diff --check` passed. External links were reviewed selectively, not exhaustively monitored by an automated link service.
 
+Hosted verification was attempted in [Actions run 50731819119](https://github.com/rebsaf3/Agent-Guardrails-Kit/actions/runs/50731819119). All four jobs were prevented from starting by an account-level runner restriction; no test step executed. Resolve the account restriction and rerun CI before treating the Windows/Linux matrix as verified. The pull request remains a draft while this check is blocked.
+
 No live connector, model evaluation, delegated worker execution, production deployment, external business action, compliance certification, or measured performance result is claimed. The behavioral cases are an evaluation specification, and JSON logs are illustrative expected shapes.
 
 ## Hosted configuration and owner decisions
